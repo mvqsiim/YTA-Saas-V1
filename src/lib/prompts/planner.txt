@@ -1,0 +1,1 @@
+Create a 30-day plan for {{niche}}. Include weekly themes, 12–16 title ideas, posting windows by region (EU/US), and a batching workflow. Output JSON.
