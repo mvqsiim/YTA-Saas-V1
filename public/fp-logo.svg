@@ -1,0 +1,10 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(100 100) scale(100)">
+      <stop stop-color="#E65221" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#0A0A0A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#glow)" />
+  <path d="M100 40C78 40 64 54 64 76V124C64 146 78 160 100 160C122 160 136 146 136 124V76C136 54 122 40 100 40ZM96 68H116C122 68 128 74 128 82C128 88 124 94 118 96C126 98 132 106 132 116C132 128 124 136 110 136H96V68ZM96 88V120H110C118 120 120 116 120 112C120 108 118 104 110 104H104V88H96Z" fill="#F0E7D2" />
+</svg>

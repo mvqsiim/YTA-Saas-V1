@@ -1,0 +1,1 @@
+Create 5 thumbnail briefs (<4 words text). For each: focal subject, emotion, background motif, prop list, color contrast, composition (thirds/diagonals), negative space notes, text cap. Output JSON list.

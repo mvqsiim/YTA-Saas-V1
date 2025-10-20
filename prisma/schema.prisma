@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(cuid())
+  email            String   @unique
+  stripeCustomerId String? 
+  plan             PlanTier @default(FREE)
+  tokensUsed       Int      @default(0)
+  createdAt        DateTime @default(now())
+  projects         Project[]
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  name      String
+  niche     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  scripts   Script[]
+  hooks     HookSet[]
+  thumbnails ThumbBrief[]
+  plans     Plan[]
+}
+
+model Script {
+  id        String   @id @default(cuid())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId String
+  json      Json
+  markdown  String
+  createdAt DateTime @default(now())
+}
+
+model HookSet {
+  id        String   @id @default(cuid())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId String
+  csv       String
+  createdAt DateTime @default(now())
+}
+
+model ThumbBrief {
+  id        String   @id @default(cuid())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId String
+  json      Json
+  createdAt DateTime @default(now())
+}
+
+model Plan {
+  id        String   @id @default(cuid())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId String
+  json      Json
+  createdAt DateTime @default(now())
+}
+
+model DocChunk {
+  id        String   @id @default(cuid())
+  source    String
+  topic     String
+  stance    String
+  content   String
+  embedding Unsupported("vector") @db.Vector(3072)
+  createdAt DateTime @default(now())
+}
+
+enum PlanTier {
+  FREE
+  STARTER
+  PRO
+}
